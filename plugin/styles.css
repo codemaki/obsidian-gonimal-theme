@@ -1,0 +1,72 @@
+/* gonimal Settings 플러그인의 설정 화면 전용 스타일. 노트 스타일은 gonimal 테마에 있다. */
+
+.gonimal-color-input {
+  width: 11em;
+}
+
+.gonimal-scale-input {
+  width: 5em;
+}
+
+/* 지정값이 없을 때 선택기와 슬라이더가 가리키는 위치는 실제 값이 아니므로 흐리게 표시한다. */
+.gonimal-is-inherited :is(input[type="color"], input[type="range"]) {
+  opacity: 0.4;
+}
+
+.gonimal-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--size-4-3);
+}
+
+/* 선택자를 겹쳐 .setting-item의 첫 자식에 붙는 여백을 없앤다. */
+.gonimal-preview > .gonimal-preview-pane {
+  /* Default 테마는 이 변수들을 body에서 계산하므로, 반대 모드의 색을 보려면
+   * .theme-light/.theme-dark가 바꾼 기본 색에서 다시 계산해야 한다. */
+  --text-normal: var(--color-base-100);
+  --text-muted: var(--color-base-70);
+  --background-primary: var(--color-base-00);
+  --background-modifier-border: var(--color-base-30);
+
+  min-width: 0;
+  margin: 0;
+  padding: var(--size-4-4);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  font-family: var(--font-text);
+  font-size: var(--font-text-size);
+  overflow-wrap: anywhere;
+}
+
+.gonimal-preview-label {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.gonimal-preview-heading {
+  margin-block: var(--size-4-2);
+  border-bottom: var(--preview-divider-width) solid var(--background-modifier-border);
+  background-color: var(--preview-background);
+  color: var(--preview-color);
+  font-size: var(--preview-size);
+  font-weight: var(--preview-weight);
+  line-height: var(--preview-line-height);
+}
+
+.gonimal-json {
+  width: 100%;
+  resize: vertical;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+}
+
+.gonimal-errors {
+  color: var(--text-error);
+  user-select: text;
+}
+
+.gonimal-errors:empty {
+  display: none;
+}

@@ -1,0 +1,17 @@
+{
+	"name": "gonimal-settings",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"check": "tsc",
+		"test": "node --test test/*.test.mjs",
+		"bundle": "esbuild src/main.ts --bundle --external:obsidian --format=cjs --target=es2021 --outfile=dist/main.js",
+		"build": "npm run check && npm test && npm run bundle && cp manifest.json styles.css dist/"
+	},
+	"devDependencies": {
+		"esbuild": "0.28.2",
+		"obsidian": "1.13.1",
+		"typescript": "7.1.2"
+	}
+}

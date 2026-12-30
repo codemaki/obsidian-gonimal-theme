@@ -1,0 +1,198 @@
+/*
+ * gonimal 0.1.0
+ * Obsidian Default 테마 위에 노트 헤딩(H1~H6) 스타일만 얹는 개인용 테마.
+ */
+
+/* ==========================================================================
+ * 1. Configuration: 수동 설정 영역
+ *
+ * 필요한 줄의 주석을 풀고 값을 바꾼다. 비워 둔 항목은 Default 테마를 따른다.
+ * gonimal Settings 플러그인에서 지정한 값은 여기 적은 값보다 우선한다.
+ *
+ *   --gonimal-hN-color-light / -dark        글자색
+ *   --gonimal-hN-background-light / -dark   배경색
+ *   --gonimal-hN-size                       본문 대비 배율. 반드시 em 단위 (1.8em = 1.8배)
+ *   --gonimal-hN-divider-width              하단 구분선. 1px = 표시, 0px = 숨김
+ * ========================================================================== */
+
+body {
+  /* --gonimal-h1-color-light: #1a1a1a; */
+  /* --gonimal-h1-color-dark: #e6e6e6; */
+  /* --gonimal-h1-background-light: #f2f2f2; */
+  /* --gonimal-h1-background-dark: #2a2a2a; */
+  /* --gonimal-h1-size: 1.8em; */
+  /* --gonimal-h1-divider-width: 1px; */
+
+  /* --gonimal-h2-color-light: #1a1a1a; */
+  /* --gonimal-h2-color-dark: #e6e6e6; */
+  /* --gonimal-h2-background-light: #f2f2f2; */
+  /* --gonimal-h2-background-dark: #2a2a2a; */
+  /* --gonimal-h2-size: 1.5em; */
+  /* --gonimal-h2-divider-width: 1px; */
+
+  /* --gonimal-h3-color-light: #1a1a1a; */
+  /* --gonimal-h3-color-dark: #e6e6e6; */
+  /* --gonimal-h3-background-light: #f2f2f2; */
+  /* --gonimal-h3-background-dark: #2a2a2a; */
+  /* --gonimal-h3-size: 1.3em; */
+  /* --gonimal-h3-divider-width: 1px; */
+
+  /* --gonimal-h4-color-light: #1a1a1a; */
+  /* --gonimal-h4-color-dark: #e6e6e6; */
+  /* --gonimal-h4-background-light: #f2f2f2; */
+  /* --gonimal-h4-background-dark: #2a2a2a; */
+  /* --gonimal-h4-size: 1.15em; */
+  /* --gonimal-h4-divider-width: 1px; */
+
+  /* --gonimal-h5-color-light: #1a1a1a; */
+  /* --gonimal-h5-color-dark: #e6e6e6; */
+  /* --gonimal-h5-background-light: #f2f2f2; */
+  /* --gonimal-h5-background-dark: #2a2a2a; */
+  /* --gonimal-h5-size: 1.05em; */
+  /* --gonimal-h5-divider-width: 1px; */
+
+  /* --gonimal-h6-color-light: #1a1a1a; */
+  /* --gonimal-h6-color-dark: #e6e6e6; */
+  /* --gonimal-h6-background-light: #f2f2f2; */
+  /* --gonimal-h6-background-dark: #2a2a2a; */
+  /* --gonimal-h6-size: 1em; */
+  /* --gonimal-h6-divider-width: 1px; */
+}
+
+/* ==========================================================================
+ * 2. Implementation: 이 아래는 수정할 필요가 없다.
+ * ========================================================================== */
+
+/* 플러그인이 gonimal 테마의 적용 여부를 확인하는 표식. */
+body {
+  --gonimal-theme: 1;
+}
+
+/* 현재 모드의 색을 고른다. 지정하지 않은 변수는 무효값이 되어 아래 규칙의
+ * 대체값(Default 테마 변수)이 쓰인다. */
+.theme-light {
+  --gonimal-h1-color: var(--gonimal-h1-color-light);
+  --gonimal-h1-background: var(--gonimal-h1-background-light);
+  --gonimal-h2-color: var(--gonimal-h2-color-light);
+  --gonimal-h2-background: var(--gonimal-h2-background-light);
+  --gonimal-h3-color: var(--gonimal-h3-color-light);
+  --gonimal-h3-background: var(--gonimal-h3-background-light);
+  --gonimal-h4-color: var(--gonimal-h4-color-light);
+  --gonimal-h4-background: var(--gonimal-h4-background-light);
+  --gonimal-h5-color: var(--gonimal-h5-color-light);
+  --gonimal-h5-background: var(--gonimal-h5-background-light);
+  --gonimal-h6-color: var(--gonimal-h6-color-light);
+  --gonimal-h6-background: var(--gonimal-h6-background-light);
+}
+
+.theme-dark {
+  --gonimal-h1-color: var(--gonimal-h1-color-dark);
+  --gonimal-h1-background: var(--gonimal-h1-background-dark);
+  --gonimal-h2-color: var(--gonimal-h2-color-dark);
+  --gonimal-h2-background: var(--gonimal-h2-background-dark);
+  --gonimal-h3-color: var(--gonimal-h3-color-dark);
+  --gonimal-h3-background: var(--gonimal-h3-background-dark);
+  --gonimal-h4-color: var(--gonimal-h4-color-dark);
+  --gonimal-h4-background: var(--gonimal-h4-background-dark);
+  --gonimal-h5-color: var(--gonimal-h5-color-dark);
+  --gonimal-h5-background: var(--gonimal-h5-background-dark);
+  --gonimal-h6-color: var(--gonimal-h6-color-dark);
+  --gonimal-h6-background: var(--gonimal-h6-background-dark);
+}
+
+/* 글자색과 크기.
+ *
+ * --hN-color, --hN-size를 body에서 바꾸면 파일 제목과 빈 탭 화면 등 같은 변수를
+ * 쓰는 다른 UI까지 바뀐다. 그래서 공식 변수는 대체값으로만 읽고, 노트 헤딩에만
+ * 속성을 지정한다.
+ *
+ * - [data-heading]: Obsidian이 Markdown 헤딩에만 붙이는 속성. 파일 제목이나
+ *   플러그인이 만든 h1~h6에는 없다.
+ * - .HyperMD-header-N: 편집기(Live Preview, Source Mode)의 헤딩 줄.
+ * - .HyperMD-quote / .HyperMD-list-line: 편집기에서 인용문과 목록 안의 헤딩. */
+:where(.markdown-preview-view, .markdown-source-view) h1[data-heading],
+.HyperMD-header-1,
+.HyperMD-quote .cm-header-1,
+.HyperMD-list-line .cm-header-1 {
+  --gonimal-heading-background: var(--gonimal-h1-background);
+  --gonimal-heading-divider-width: var(--gonimal-h1-divider-width);
+  color: var(--gonimal-h1-color, var(--h1-color));
+  font-size: var(--gonimal-h1-size, var(--h1-size));
+}
+
+:where(.markdown-preview-view, .markdown-source-view) h2[data-heading],
+.HyperMD-header-2,
+.HyperMD-quote .cm-header-2,
+.HyperMD-list-line .cm-header-2 {
+  --gonimal-heading-background: var(--gonimal-h2-background);
+  --gonimal-heading-divider-width: var(--gonimal-h2-divider-width);
+  color: var(--gonimal-h2-color, var(--h2-color));
+  font-size: var(--gonimal-h2-size, var(--h2-size));
+}
+
+:where(.markdown-preview-view, .markdown-source-view) h3[data-heading],
+.HyperMD-header-3,
+.HyperMD-quote .cm-header-3,
+.HyperMD-list-line .cm-header-3 {
+  --gonimal-heading-background: var(--gonimal-h3-background);
+  --gonimal-heading-divider-width: var(--gonimal-h3-divider-width);
+  color: var(--gonimal-h3-color, var(--h3-color));
+  font-size: var(--gonimal-h3-size, var(--h3-size));
+}
+
+:where(.markdown-preview-view, .markdown-source-view) h4[data-heading],
+.HyperMD-header-4,
+.HyperMD-quote .cm-header-4,
+.HyperMD-list-line .cm-header-4 {
+  --gonimal-heading-background: var(--gonimal-h4-background);
+  --gonimal-heading-divider-width: var(--gonimal-h4-divider-width);
+  color: var(--gonimal-h4-color, var(--h4-color));
+  font-size: var(--gonimal-h4-size, var(--h4-size));
+}
+
+:where(.markdown-preview-view, .markdown-source-view) h5[data-heading],
+.HyperMD-header-5,
+.HyperMD-quote .cm-header-5,
+.HyperMD-list-line .cm-header-5 {
+  --gonimal-heading-background: var(--gonimal-h5-background);
+  --gonimal-heading-divider-width: var(--gonimal-h5-divider-width);
+  color: var(--gonimal-h5-color, var(--h5-color));
+  font-size: var(--gonimal-h5-size, var(--h5-size));
+}
+
+:where(.markdown-preview-view, .markdown-source-view) h6[data-heading],
+.HyperMD-header-6,
+.HyperMD-quote .cm-header-6,
+.HyperMD-list-line .cm-header-6 {
+  --gonimal-heading-background: var(--gonimal-h6-background);
+  --gonimal-heading-divider-width: var(--gonimal-h6-divider-width);
+  color: var(--gonimal-h6-color, var(--h6-color));
+  font-size: var(--gonimal-h6-size, var(--h6-size));
+}
+
+/* 하단 구분선. 블록 전체의 아래 테두리라서 여러 줄 헤딩에도 한 번만 그려진다. */
+:where(.markdown-preview-view, .markdown-source-view) :is(h1, h2, h3, h4, h5, h6)[data-heading],
+.HyperMD-header {
+  border-bottom: var(--gonimal-heading-divider-width, 0) solid var(--background-modifier-border);
+}
+
+/* 배경: Reading View와 렌더링된 콜아웃, 임베드. */
+:where(.markdown-preview-view, .markdown-source-view) :is(h1, h2, h3, h4, h5, h6)[data-heading] {
+  background-color: var(--gonimal-heading-background, transparent);
+}
+
+/* 배경: 편집기.
+ * 줄에 직접 칠하면 CodeMirror의 선택 영역 레이어(z-index: -2)를 덮어 선택 표시가
+ * 보이지 않으므로 그보다 아래에 그린다. 줄의 상단 여백은 상속받아 배경에서 빼고
+ * Reading View와 높이를 맞춘다. */
+.HyperMD-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  box-sizing: border-box;
+  padding-top: inherit;
+  background-color: var(--gonimal-heading-background, transparent);
+  background-clip: content-box;
+  pointer-events: none;
+}

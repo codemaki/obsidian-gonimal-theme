@@ -1,0 +1,9 @@
+{
+	"id": "gonimal-settings",
+	"name": "gonimal Settings",
+	"version": "0.1.0",
+	"minAppVersion": "1.13.1",
+	"description": "Heading settings (H1-H6) for the gonimal theme.",
+	"author": "codemaki",
+	"isDesktopOnly": false
+}
